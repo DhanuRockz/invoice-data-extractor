@@ -586,10 +586,16 @@ body {
 
 .items-table {
   width: 100%;
+  min-width: 650px;
+  table-layout: fixed;
   border-collapse: collapse;
   font-size: 0.85rem;
 }
 
+.items-table th:first-child,
+.items-table td:first-child {
+  width: 240px;
+}
 .items-table th,
 .items-table td {
   padding: 0.45rem;
@@ -597,31 +603,21 @@ body {
   text-align: left;
 }
 
-.items-table th {
-  background: var(--surface-alt);
-  color: var(--muted);
-  font-size: 0.78rem;
-  font-weight: 700;
-}
-
 .items-table td input {
   width: 100%;
-  border: 1px solid var(--border);
+  min-width: 100px;
+  color: #222;
+  background-color: #ffffff;
+  border: 1px solid #999;
   border-radius: 6px;
   padding: 0.34rem 0.45rem;
   font-size: 0.84rem;
+  box-sizing: border-box;
 }
 
 .items-table .num-col {
   width: 96px;
 }
-
-.empty-cell {
-  text-align: center !important;
-  color: var(--muted);
-  padding: 1rem !important;
-}
-
 .remove-row-btn {
   border: none;
   background: #fee2e2;
