@@ -1,0 +1,536 @@
+[
+  {
+    "sample_id": "sample_01",
+    "title": "Apex Cloud Solutions \u2014 Standard Taxed Invoice",
+    "category": "Normal (With Tax)",
+    "filename": "sample_01_apex_cloud.pdf",
+    "description": "Standard 3-item corporate USD invoice with 8% tax and matching totals.",
+    "expected": {
+      "vendor_name": "Apex Cloud Solutions Inc.",
+      "invoice_number": "INV-2026-1001",
+      "invoice_date": "2026-01-15",
+      "due_date": "2026-02-14",
+      "line_items": [
+        {
+          "description": "Managed Kubernetes Cluster",
+          "quantity": 2.0,
+          "unit_price": 250.0,
+          "amount": 500.0
+        },
+        {
+          "description": "Object Storage 5TB Plan",
+          "quantity": 1.0,
+          "unit_price": 120.0,
+          "amount": 120.0
+        },
+        {
+          "description": "24/7 Enterprise Support",
+          "quantity": 3.0,
+          "unit_price": 60.0,
+          "amount": 180.0
+        }
+      ],
+      "subtotal": 800.0,
+      "tax": 64.0,
+      "total": 864.0,
+      "currency": "USD",
+      "expect_valid": true
+    }
+  },
+  {
+    "sample_id": "sample_02",
+    "title": "Nordic Design Studio \u2014 European VAT Invoice",
+    "category": "Normal (With Tax)",
+    "filename": "sample_02_nordic_design.pdf",
+    "description": "EUR invoice using DD/MM/YYYY date format and 20% VAT.",
+    "expected": {
+      "vendor_name": "Nordic Design Studio GmbH",
+      "invoice_number": "NDS-8842",
+      "invoice_date": "2026-01-22",
+      "due_date": "2026-02-21",
+      "line_items": [
+        {
+          "description": "UX Wireframe Sprint",
+          "quantity": 2.0,
+          "unit_price": 450.0,
+          "amount": 900.0
+        },
+        {
+          "description": "Design System Tokens",
+          "quantity": 1.0,
+          "unit_price": 600.0,
+          "amount": 600.0
+        }
+      ],
+      "subtotal": 1500.0,
+      "tax": 300.0,
+      "total": 1800.0,
+      "currency": "EUR",
+      "expect_valid": true
+    }
+  },
+  {
+    "sample_id": "sample_03",
+    "title": "Thames Legal Advisory \u2014 Tax-Exempt GBP Invoice",
+    "category": "No Tax (Explicit 0)",
+    "filename": "sample_03_thames_legal.pdf",
+    "description": "GBP invoice with explicit 0.00 tax and single retainer line item.",
+    "expected": {
+      "vendor_name": "Thames Legal Advisory LLP",
+      "invoice_number": "TLA-2026-09",
+      "invoice_date": "2026-02-01",
+      "due_date": "2026-03-01",
+      "line_items": [
+        {
+          "description": "Contract Compliance Audit",
+          "quantity": 5.0,
+          "unit_price": 180.0,
+          "amount": 900.0
+        },
+        {
+          "description": "Regulatory Filing Review",
+          "quantity": 2.0,
+          "unit_price": 150.0,
+          "amount": 300.0
+        }
+      ],
+      "subtotal": 1200.0,
+      "tax": 0.0,
+      "total": 1200.0,
+      "currency": "GBP",
+      "expect_valid": true
+    }
+  },
+  {
+    "sample_id": "sample_04",
+    "title": "Elena Vance Consulting \u2014 No Tax Line",
+    "category": "No Tax (Omitted Tax Line)",
+    "filename": "sample_04_elena_consulting.pdf",
+    "description": "Freelancer invoice with no tax line where subtotal equals total.",
+    "expected": {
+      "vendor_name": "Elena Vance Consulting",
+      "invoice_number": "EVC-044",
+      "invoice_date": "2026-02-05",
+      "due_date": "2026-02-20",
+      "line_items": [
+        {
+          "description": "Backend API Architecture",
+          "quantity": 10.0,
+          "unit_price": 95.0,
+          "amount": 950.0
+        },
+        {
+          "description": "Load Testing Report",
+          "quantity": 1.0,
+          "unit_price": 250.0,
+          "amount": 250.0
+        }
+      ],
+      "subtotal": 1200.0,
+      "tax": null,
+      "total": 1200.0,
+      "currency": "USD",
+      "expect_valid": true
+    }
+  },
+  {
+    "sample_id": "sample_05",
+    "title": "Kaveri Tech Hardware \u2014 5-Item INR Invoice",
+    "category": "Normal (Multi-Item + GST)",
+    "filename": "sample_05_kaveri_hardware.pdf",
+    "description": "5-item INR GST invoice with DD-MM-YYYY date formatting.",
+    "expected": {
+      "vendor_name": "Kaveri Tech Hardware Pvt Ltd",
+      "invoice_number": "KTH/2026/318",
+      "invoice_date": "2026-03-12",
+      "due_date": "2026-03-27",
+      "line_items": [
+        {
+          "description": "Mechanical Keyboard",
+          "quantity": 4.0,
+          "unit_price": 3500.0,
+          "amount": 14000.0
+        },
+        {
+          "description": "USB-C Docking Station",
+          "quantity": 2.0,
+          "unit_price": 4500.0,
+          "amount": 9000.0
+        },
+        {
+          "description": "27-inch IPS Monitor",
+          "quantity": 2.0,
+          "unit_price": 16000.0,
+          "amount": 32000.0
+        },
+        {
+          "description": "Cat6 Ethernet Cable 5m",
+          "quantity": 10.0,
+          "unit_price": 250.0,
+          "amount": 2500.0
+        },
+        {
+          "description": "Ergonomic Laptop Stand",
+          "quantity": 5.0,
+          "unit_price": 1100.0,
+          "amount": 5500.0
+        }
+      ],
+      "subtotal": 63000.0,
+      "tax": 11340.0,
+      "total": 74340.0,
+      "currency": "INR",
+      "expect_valid": true
+    }
+  },
+  {
+    "sample_id": "sample_06",
+    "title": "BluePeak Logistics \u2014 Missing Invoice Number & Due Date",
+    "category": "Missing Fields",
+    "filename": "sample_06_missing_inv_num.pdf",
+    "description": "Invoice missing mandatory invoice_number and optional due_date.",
+    "expected": {
+      "vendor_name": "BluePeak Logistics Co.",
+      "invoice_number": null,
+      "invoice_date": "2026-04-02",
+      "due_date": null,
+      "line_items": [
+        {
+          "description": "Pallet Freight Delivery",
+          "quantity": 3.0,
+          "unit_price": 150.0,
+          "amount": 450.0
+        },
+        {
+          "description": "Cold Chain Packaging",
+          "quantity": 5.0,
+          "unit_price": 20.0,
+          "amount": 100.0
+        }
+      ],
+      "subtotal": 550.0,
+      "tax": 44.0,
+      "total": 594.0,
+      "currency": "USD",
+      "expect_valid": false
+    }
+  },
+  {
+    "sample_id": "sample_07",
+    "title": "Incomplete Draft \u2014 Missing Vendor & Subtotal",
+    "category": "Missing Fields",
+    "filename": "sample_07_missing_vendor_sub.pdf",
+    "description": "Invoice missing vendor_name and subtotal line.",
+    "expected": {
+      "vendor_name": null,
+      "invoice_number": "DRAFT-707",
+      "invoice_date": "2026-04-10",
+      "due_date": "2026-05-10",
+      "line_items": [
+        {
+          "description": "Security Penetration Test",
+          "quantity": 1.0,
+          "unit_price": 1400.0,
+          "amount": 1400.0
+        }
+      ],
+      "subtotal": null,
+      "tax": 140.0,
+      "total": 1540.0,
+      "currency": "USD",
+      "expect_valid": false
+    }
+  },
+  {
+    "sample_id": "sample_08",
+    "title": "Orion Printing Press \u2014 Deliberate Subtotal Mismatch",
+    "category": "Incorrect Totals",
+    "filename": "sample_08_subtotal_mismatch.pdf",
+    "description": "Line items sum to $350.00 but invoice states Subtotal $400.00.",
+    "expected": {
+      "vendor_name": "Orion Printing Press",
+      "invoice_number": "OPP-808",
+      "invoice_date": "2026-04-18",
+      "due_date": "2026-05-18",
+      "line_items": [
+        {
+          "description": "Brochure Print Run (500)",
+          "quantity": 1.0,
+          "unit_price": 220.0,
+          "amount": 220.0
+        },
+        {
+          "description": "Poster Gloss Finish",
+          "quantity": 2.0,
+          "unit_price": 65.0,
+          "amount": 130.0
+        }
+      ],
+      "subtotal": 400.0,
+      "tax": 40.0,
+      "total": 440.0,
+      "currency": "USD",
+      "expect_valid": false
+    }
+  },
+  {
+    "sample_id": "sample_09",
+    "title": "Metro Facility Services \u2014 Deliberate Grand Total Mismatch",
+    "category": "Incorrect Totals",
+    "filename": "sample_09_total_mismatch.pdf",
+    "description": "Subtotal $500 + Tax $45 = $545, but stated Total is $595.00.",
+    "expected": {
+      "vendor_name": "Metro Facility Services",
+      "invoice_number": "MFS-2026-909",
+      "invoice_date": "2026-05-01",
+      "due_date": "2026-05-31",
+      "line_items": [
+        {
+          "description": "HVAC Quarterly Maintenance",
+          "quantity": 1.0,
+          "unit_price": 350.0,
+          "amount": 350.0
+        },
+        {
+          "description": "Air Filter Replacement",
+          "quantity": 3.0,
+          "unit_price": 50.0,
+          "amount": 150.0
+        }
+      ],
+      "subtotal": 500.0,
+      "tax": 45.0,
+      "total": 595.0,
+      "currency": "USD",
+      "expect_valid": false
+    }
+  },
+  {
+    "sample_id": "sample_10",
+    "title": "Faulty Imports Ltd \u2014 Invalid Date & Negative Quantity",
+    "category": "Invalid Date & Negative Qty",
+    "filename": "sample_10_bad_date_neg.pdf",
+    "description": "Contains invalid date 2026-13-45 and negative quantity -2.",
+    "expected": {
+      "vendor_name": "Faulty Imports Ltd",
+      "invoice_number": "FIL-1010",
+      "invoice_date": "2026-13-45",
+      "due_date": "2026-06-15",
+      "line_items": [
+        {
+          "description": "Returned Sensor Module",
+          "quantity": -2.0,
+          "unit_price": 40.0,
+          "amount": -80.0
+        },
+        {
+          "description": "Calibration Service",
+          "quantity": 1.0,
+          "unit_price": 200.0,
+          "amount": 200.0
+        }
+      ],
+      "subtotal": 120.0,
+      "tax": 12.0,
+      "total": 132.0,
+      "currency": "USD",
+      "expect_valid": false
+    }
+  },
+  {
+    "sample_id": "sample_11",
+    "title": "Maple Leaf Robotics \u2014 Inline 'Qty x Item @ Price = Amount' Layout",
+    "category": "Varied Layout (Inline Qty x @)",
+    "filename": "sample_11_maple_robotics.pdf",
+    "description": "CAD invoice using inline '2 x Item @ $Price = $Amount' syntax.",
+    "expected": {
+      "vendor_name": "Maple Leaf Robotics Corp.",
+      "invoice_number": "MLR-5511",
+      "invoice_date": "2026-06-08",
+      "due_date": "2026-07-08",
+      "line_items": [
+        {
+          "description": "Servo Controller Board",
+          "quantity": 2.0,
+          "unit_price": 110.0,
+          "amount": 220.0
+        },
+        {
+          "description": "LiDAR Mounting Bracket",
+          "quantity": 4.0,
+          "unit_price": 25.0,
+          "amount": 100.0
+        },
+        {
+          "description": "Firmware Integration Pack",
+          "quantity": 1.0,
+          "unit_price": 180.0,
+          "amount": 180.0
+        }
+      ],
+      "subtotal": 500.0,
+      "tax": 65.0,
+      "total": 565.0,
+      "currency": "CAD",
+      "expect_valid": true
+    }
+  },
+  {
+    "sample_id": "sample_12",
+    "title": "Harbour Roasters Cafe \u2014 Dotted Receipt Style",
+    "category": "Varied Layout (Receipt)",
+    "filename": "sample_12_harbour_receipt.pdf",
+    "description": "AUD cafe receipt using dotted leader lines without explicit qty column.",
+    "expected": {
+      "vendor_name": "Harbour Roasters Cafe",
+      "invoice_number": "HRC-9921",
+      "invoice_date": "2026-07-03",
+      "due_date": null,
+      "line_items": [
+        {
+          "description": "Espresso House Blend (1kg)",
+          "quantity": 1.0,
+          "unit_price": 38.0,
+          "amount": 38.0
+        },
+        {
+          "description": "Ceramic Pour-Over Dripper",
+          "quantity": 1.0,
+          "unit_price": 42.0,
+          "amount": 42.0
+        },
+        {
+          "description": "Unbleached Paper Filters",
+          "quantity": 1.0,
+          "unit_price": 10.0,
+          "amount": 10.0
+        },
+        {
+          "description": "Oat Barista Carton",
+          "quantity": 1.0,
+          "unit_price": 20.0,
+          "amount": 20.0
+        }
+      ],
+      "subtotal": 110.0,
+      "tax": 11.0,
+      "total": 121.0,
+      "currency": "AUD",
+      "expect_valid": true
+    }
+  },
+  {
+    "sample_id": "sample_13",
+    "title": "Pacific Labs Supplies \u2014 6-Item Fractional Quantities",
+    "category": "Normal (6 Items + Fractional Qty)",
+    "filename": "sample_13_pacific_labs.pdf",
+    "description": "6-item USD lab supply invoice with fractional quantities and 7% tax.",
+    "expected": {
+      "vendor_name": "Pacific Labs Supplies Inc.",
+      "invoice_number": "PLS-2026-613",
+      "invoice_date": "2026-08-14",
+      "due_date": "2026-09-13",
+      "line_items": [
+        {
+          "description": "Isopropyl Alcohol 99% (L)",
+          "quantity": 2.5,
+          "unit_price": 18.0,
+          "amount": 45.0
+        },
+        {
+          "description": "Nitrile Gloves Box (100ct)",
+          "quantity": 4.0,
+          "unit_price": 14.5,
+          "amount": 58.0
+        },
+        {
+          "description": "Borosilicate Beaker 500ml",
+          "quantity": 6.0,
+          "unit_price": 9.5,
+          "amount": 57.0
+        },
+        {
+          "description": "Digital pH Probe",
+          "quantity": 1.0,
+          "unit_price": 140.0,
+          "amount": 140.0
+        },
+        {
+          "description": "Silicone Tubing (meters)",
+          "quantity": 1.5,
+          "unit_price": 12.0,
+          "amount": 18.0
+        },
+        {
+          "description": "Safety Goggles Anti-Fog",
+          "quantity": 4.0,
+          "unit_price": 20.5,
+          "amount": 82.0
+        }
+      ],
+      "subtotal": 400.0,
+      "tax": 28.0,
+      "total": 428.0,
+      "currency": "USD",
+      "expect_valid": true
+    }
+  },
+  {
+    "sample_id": "sample_14",
+    "title": "Summit Audio Rental \u2014 Line Item Math & Total Error",
+    "category": "Incorrect Totals",
+    "filename": "sample_14_line_math_error.pdf",
+    "description": "Line 1 states 2 x $75 = $180 (should be $150), cascading to total error.",
+    "expected": {
+      "vendor_name": "Summit Audio Rental LLC",
+      "invoice_number": "SAR-1404",
+      "invoice_date": "2026-09-09",
+      "due_date": "2026-09-23",
+      "line_items": [
+        {
+          "description": "Wireless Lapel Mic Kit",
+          "quantity": 2.0,
+          "unit_price": 75.0,
+          "amount": 180.0
+        },
+        {
+          "description": "Powered PA Speaker Pair",
+          "quantity": 1.0,
+          "unit_price": 220.0,
+          "amount": 220.0
+        }
+      ],
+      "subtotal": 370.0,
+      "tax": 37.0,
+      "total": 410.0,
+      "currency": "USD",
+      "expect_valid": false
+    }
+  },
+  {
+    "sample_id": "sample_15",
+    "title": "VectorSync SaaS \u2014 Minimal Month-Name Date Invoice",
+    "category": "No Tax (Minimal SaaS)",
+    "filename": "sample_15_vectorsync_saas.pdf",
+    "description": "Minimal 1-item SaaS billing statement using 'October 19, 2026' date format.",
+    "expected": {
+      "vendor_name": "VectorSync Analytics Inc.",
+      "invoice_number": "VS-2026-9915",
+      "invoice_date": "2026-10-19",
+      "due_date": "2026-11-18",
+      "line_items": [
+        {
+          "description": "Team Workspace Seat",
+          "quantity": 8.0,
+          "unit_price": 15.0,
+          "amount": 120.0
+        }
+      ],
+      "subtotal": 120.0,
+      "tax": 0.0,
+      "total": 120.0,
+      "currency": "USD",
+      "expect_valid": true
+    }
+  }
+]

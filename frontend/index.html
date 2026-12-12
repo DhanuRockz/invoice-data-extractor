@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invoice and Receipt Data Extraction &amp; Validation System</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <div class="badge-row">
+          <span class="pill pill-brand">Engineering Practical System</span>
+          <span id="runtime-mode-pill" class="pill pill-neutral">Checking runtime...</span>
+          <span id="ocr-status-pill" class="pill pill-neutral">OCR: Checking...</span>
+        </div>
+        <h1>Invoice and Receipt Data Extraction &amp; Validation System</h1>
+        <p class="subtitle">
+          Extract structured JSON from PDFs, scanned images, or pasted text, verify totals with deterministic accounting rules, edit fields side-by-side, and export clean CSV.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Input & Sample Controls -->
+    <section class="card input-panel" aria-label="Invoice Input Options">
+      <div class="input-grid">
+        <!-- Upload Box -->
+        <div class="input-block">
+          <h2>1. Upload Invoice Document</h2>
+          <div id="drop-zone" class="drop-zone" tabindex="0" role="button" aria-label="Upload PDF, PNG, or JPG invoice">
+            <input type="file" id="file-input" accept=".pdf,.png,.jpg,.jpeg" hidden />
+            <div class="drop-icon" aria-hidden="true">&#128196;</div>
+            <p class="drop-title">Drag &amp; drop a PDF, PNG, or JPG here</p>
+            <p class="drop-hint">or <span class="link-like">browse files</span> &bull; Max <span id="max-size-label">10</span> MB</p>
+            <p id="selected-file-name" class="selected-file hidden"></p>
+          </div>
+          <div class="action-row">
+            <button id="extract-file-btn" class="btn btn-primary" disabled>
+              Extract Data from File
+            </button>
+          </div>
+        </div>
+
+        <!-- Sample Dataset Selector -->
+        <div class="input-block">
+          <h2>2. Built-in 15-Sample Dataset</h2>
+          <p class="block-desc">
+            Test varied layouts, tax-free bills, missing fields, invalid dates, and deliberate math mismatches.
+          </p>
+          <label for="sample-select" class="field-label">Select a sample invoice</label>
+          <select id="sample-select" class="select-input">
+            <option value="">Loading samples...</option>
+          </select>
+          <p id="sample-meta" class="sample-meta"></p>
+          <div class="action-row">
+            <button id="extract-sample-btn" class="btn btn-secondary" disabled>
+              Load &amp; Extract Sample
+            </button>
+          </div>
+        </div>
+
+        <!-- Manual Text Input -->
+        <div class="input-block">
+          <h2>3. Paste Invoice Text</h2>
+          <textarea
+            id="manual-text"
+            class="text-input"
+            rows="6"
+            placeholder="Paste invoice or receipt text here...&#10;Example:&#10;Vendor: Acme Services&#10;Invoice #: INV-101&#10;Invoice Date: 2026-03-01&#10;Web Hosting | 2 | $50.00 | $100.00&#10;Subtotal: $100.00&#10;Tax: $10.00&#10;Total: $110.00"
+          ></textarea>
+          <div class="action-row space-between">
+            <button id="fill-demo-text-btn" class="btn btn-ghost" type="button">
+              Insert Demo Text
+            </button>
+            <button id="extract-text-btn" class="btn btn-primary" type="button">
+              Extract Data
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Status / Loading / Error Banner -->
+      <div id="loading-bar" class="loading-bar hidden" role="status" aria-live="polite">
+        <span class="spinner"></span>
+        <span id="loading-text">Extracting and validating invoice data...</span>
+      </div>
+      <div id="error-banner" class="alert alert-error hidden" role="alert"></div>
+    </section>
+
+    <!-- Side-by-Side Workspace -->
+    <section class="workspace-grid" aria-label="Side-by-Side Comparison and Editing">
+      <!-- Left Pane: Original Invoice Preview -->
+      <div class="card pane">
+        <div class="pane-header">
+          <div>
+            <h2>Original Invoice Preview</h2>
+            <p id="preview-subtitle" class="pane-subtitle">No document loaded yet</p>
+          </div>
+          <div class="tab-group" role="tablist">
+            <button id="tab-visual" class="tab-btn active" type="button">Document View</button>
+            <button id="tab-raw-text" class="tab-btn" type="button">Extracted Text</button>
+          </div>
+        </div>
+
+        <div id="visual-preview-container" class="preview-box">
+          <div class="empty-state">
+            <p>Upload a PDF/image, pick a sample invoice, or paste text above to inspect the original document alongside extracted data.</p>
+          </div>
+        </div>
+
+        <pre id="raw-text-preview" class="raw-text-box hidden"></pre>
+      </div>
+
+      <!-- Right Pane: Extracted & Editable Fields + Validation -->
+      <div class="card pane">
+        <div class="pane-header">
+          <div>
+            <h2>Extracted &amp; Editable Fields</h2>
+            <p class="pane-subtitle">Review warnings, edit any field, re-validate, and export CSV</p>
+          </div>
+          <div class="header-actions">
+            <button id="revalidate-btn" class="btn btn-secondary btn-sm" type="button" disabled>
+              Re-validate
+            </button>
+            <button id="export-csv-btn" class="btn btn-success btn-sm" type="button" disabled>
+              Export CSV
+            </button>
+          </div>
+        </div>
+
+        <!-- Validation & Confidence Summary -->
+        <div id="validation-banner" class="validation-summary hidden">
+          <div class="val-top">
+            <span id="validation-status-badge" class="status-badge">PENDING</span>
+            <div class="confidence-wrap">
+              <span class="conf-label">Overall Confidence:</span>
+              <div class="conf-bar-track">
+                <div id="confidence-bar" class="conf-bar-fill" style="width: 0%;"></div>
+              </div>
+              <strong id="confidence-value">0%</strong>
+            </div>
+          </div>
+          <ul id="warnings-list" class="warnings-list"></ul>
+        </div>
+
+        <!-- Editable Form -->
+        <form id="invoice-form" class="invoice-form">
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="f-vendor_name">
+                Vendor Name <span class="field-conf" data-conf-for="vendor_name"></span>
+              </label>
+              <input id="f-vendor_name" type="text" placeholder="e.g. Apex Cloud Solutions Inc." />
+            </div>
+
+            <div class="form-field">
+              <label for="f-invoice_number">
+                Invoice Number <span class="field-conf" data-conf-for="invoice_number"></span>
+              </label>
+              <input id="f-invoice_number" type="text" placeholder="e.g. INV-2026-1001" />
+            </div>
+
+            <div class="form-field">
+              <label for="f-invoice_date">
+                Invoice Date (YYYY-MM-DD) <span class="field-conf" data-conf-for="invoice_date"></span>
+              </label>
+              <input id="f-invoice_date" type="text" placeholder="YYYY-MM-DD" />
+            </div>
+
+            <div class="form-field">
+              <label for="f-due_date">
+                Due Date (YYYY-MM-DD) <span class="field-conf" data-conf-for="due_date"></span>
+              </label>
+              <input id="f-due_date" type="text" placeholder="YYYY-MM-DD (optional)" />
+            </div>
+
+            <div class="form-field">
+              <label for="f-currency">
+                Currency (ISO) <span class="field-conf" data-conf-for="currency"></span>
+              </label>
+              <input id="f-currency" type="text" maxlength="6" placeholder="e.g. USD" />
+            </div>
+          </div>
+
+          <!-- Line Items -->
+          <div class="line-items-header">
+            <h3>Line Items <span class="field-conf" data-conf-for="line_items"></span></h3>
+            <button id="add-line-item-btn" class="btn btn-ghost btn-sm" type="button">+ Add Line Item</button>
+          </div>
+          <div class="table-scroll">
+            <table class="items-table">
+              <thead>
+                <tr>
+                  <th>Description</th>
+                  <th class="num-col">Qty</th>
+                  <th class="num-col">Unit Price</th>
+                  <th class="num-col">Amount</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="line-items-body">
+                <tr>
+                  <td colspan="5" class="empty-cell">No line items extracted yet.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Totals -->
+          <div class="totals-grid">
+            <div class="form-field">
+              <label for="f-subtotal">
+                Subtotal <span class="field-conf" data-conf-for="subtotal"></span>
+              </label>
+              <input id="f-subtotal" type="number" step="0.01" placeholder="0.00" />
+            </div>
+            <div class="form-field">
+              <label for="f-tax">
+                Tax <span class="field-conf" data-conf-for="tax"></span>
+              </label>
+              <input id="f-tax" type="number" step="0.01" placeholder="0.00" />
+            </div>
+            <div class="form-field">
+              <label for="f-total">
+                Total <span class="field-conf" data-conf-for="total"></span>
+              </label>
+              <input id="f-total" type="number" step="0.01" placeholder="0.00" />
+            </div>
+          </div>
+        </form>
+
+        <!-- Rule-by-rule Checks & Structured JSON -->
+        <details id="checks-details" class="details-card">
+          <summary>Rule-Based Validation Checks Breakdown</summary>
+          <ul id="checks-list" class="checks-list"></ul>
+        </details>
+
+        <details id="json-details" class="details-card">
+          <summary>Fixed JSON Schema Output</summary>
+          <pre id="json-output" class="json-box">{}</pre>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

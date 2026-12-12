@@ -1,0 +1,365 @@
+{
+  "evaluated_at_utc": "2026-12-12T04:04:34.487257+00:00",
+  "extraction_mode": "local_fallback",
+  "sample_count": 15,
+  "total_correct_fields": 105,
+  "total_expected_fields": 105,
+  "overall_field_level_accuracy_pct": 100.0,
+  "validation_flag_accuracy_pct": 100.0,
+  "field_counts": {
+    "vendor_name": 15,
+    "invoice_number": 15,
+    "invoice_date": 15,
+    "line_items": 15,
+    "subtotal": 15,
+    "tax": 15,
+    "total": 15
+  },
+  "field_accuracy": {
+    "vendor_name_accuracy_pct": 100.0,
+    "invoice_number_accuracy_pct": 100.0,
+    "invoice_date_accuracy_pct": 100.0,
+    "line_items_accuracy_pct": 100.0,
+    "subtotal_accuracy_pct": 100.0,
+    "tax_accuracy_pct": 100.0,
+    "total_accuracy_pct": 100.0
+  },
+  "limitations": [
+    "Evaluation was executed against the 15 generated text-based PDF samples using PyMuPDF and the local deterministic fallback parser (no paid AI API key configured).",
+    "Image OCR (Tesseract) accuracy on noisy real-world camera scans is not measured in this automated benchmark because Tesseract is an optional external system binary."
+  ],
+  "samples": [
+    {
+      "sample_id": "sample_01",
+      "filename": "sample_01_apex_cloud.pdf",
+      "category": "Normal (With Tax)",
+      "field_matches": {
+        "vendor_name": true,
+        "invoice_number": true,
+        "invoice_date": true,
+        "line_items": true,
+        "subtotal": true,
+        "tax": true,
+        "total": true
+      },
+      "correct_fields": 7,
+      "total_fields": 7,
+      "expected_valid": true,
+      "actual_valid": true,
+      "validation_matched": true,
+      "confidence_score": 0.92,
+      "warnings": []
+    },
+    {
+      "sample_id": "sample_02",
+      "filename": "sample_02_nordic_design.pdf",
+      "category": "Normal (With Tax)",
+      "field_matches": {
+        "vendor_name": true,
+        "invoice_number": true,
+        "invoice_date": true,
+        "line_items": true,
+        "subtotal": true,
+        "tax": true,
+        "total": true
+      },
+      "correct_fields": 7,
+      "total_fields": 7,
+      "expected_valid": true,
+      "actual_valid": true,
+      "validation_matched": true,
+      "confidence_score": 0.92,
+      "warnings": []
+    },
+    {
+      "sample_id": "sample_03",
+      "filename": "sample_03_thames_legal.pdf",
+      "category": "No Tax (Explicit 0)",
+      "field_matches": {
+        "vendor_name": true,
+        "invoice_number": true,
+        "invoice_date": true,
+        "line_items": true,
+        "subtotal": true,
+        "tax": true,
+        "total": true
+      },
+      "correct_fields": 7,
+      "total_fields": 7,
+      "expected_valid": true,
+      "actual_valid": true,
+      "validation_matched": true,
+      "confidence_score": 0.92,
+      "warnings": []
+    },
+    {
+      "sample_id": "sample_04",
+      "filename": "sample_04_elena_consulting.pdf",
+      "category": "No Tax (Omitted Tax Line)",
+      "field_matches": {
+        "vendor_name": true,
+        "invoice_number": true,
+        "invoice_date": true,
+        "line_items": true,
+        "subtotal": true,
+        "tax": true,
+        "total": true
+      },
+      "correct_fields": 7,
+      "total_fields": 7,
+      "expected_valid": true,
+      "actual_valid": true,
+      "validation_matched": true,
+      "confidence_score": 0.89,
+      "warnings": []
+    },
+    {
+      "sample_id": "sample_05",
+      "filename": "sample_05_kaveri_hardware.pdf",
+      "category": "Normal (Multi-Item + GST)",
+      "field_matches": {
+        "vendor_name": true,
+        "invoice_number": true,
+        "invoice_date": true,
+        "line_items": true,
+        "subtotal": true,
+        "tax": true,
+        "total": true
+      },
+      "correct_fields": 7,
+      "total_fields": 7,
+      "expected_valid": true,
+      "actual_valid": true,
+      "validation_matched": true,
+      "confidence_score": 0.92,
+      "warnings": []
+    },
+    {
+      "sample_id": "sample_06",
+      "filename": "sample_06_missing_inv_num.pdf",
+      "category": "Missing Fields",
+      "field_matches": {
+        "vendor_name": true,
+        "invoice_number": true,
+        "invoice_date": true,
+        "line_items": true,
+        "subtotal": true,
+        "tax": true,
+        "total": true
+      },
+      "correct_fields": 7,
+      "total_fields": 7,
+      "expected_valid": false,
+      "actual_valid": false,
+      "validation_matched": true,
+      "confidence_score": 0.79,
+      "warnings": [
+        "Missing mandatory fields: invoice_number."
+      ]
+    },
+    {
+      "sample_id": "sample_07",
+      "filename": "sample_07_missing_vendor_sub.pdf",
+      "category": "Missing Fields",
+      "field_matches": {
+        "vendor_name": true,
+        "invoice_number": true,
+        "invoice_date": true,
+        "line_items": true,
+        "subtotal": true,
+        "tax": true,
+        "total": true
+      },
+      "correct_fields": 7,
+      "total_fields": 7,
+      "expected_valid": false,
+      "actual_valid": false,
+      "validation_matched": true,
+      "confidence_score": 0.66,
+      "warnings": [
+        "Low extraction confidence (66%). Human verification recommended.",
+        "Missing mandatory fields: vendor_name, subtotal."
+      ]
+    },
+    {
+      "sample_id": "sample_08",
+      "filename": "sample_08_subtotal_mismatch.pdf",
+      "category": "Incorrect Totals",
+      "field_matches": {
+        "vendor_name": true,
+        "invoice_number": true,
+        "invoice_date": true,
+        "line_items": true,
+        "subtotal": true,
+        "tax": true,
+        "total": true
+      },
+      "correct_fields": 7,
+      "total_fields": 7,
+      "expected_valid": false,
+      "actual_valid": false,
+      "validation_matched": true,
+      "confidence_score": 0.92,
+      "warnings": [
+        "Subtotal mismatch: sum of line items (350.00) does not match stated subtotal (400.00); difference = -50.00. Flagged for human review."
+      ]
+    },
+    {
+      "sample_id": "sample_09",
+      "filename": "sample_09_total_mismatch.pdf",
+      "category": "Incorrect Totals",
+      "field_matches": {
+        "vendor_name": true,
+        "invoice_number": true,
+        "invoice_date": true,
+        "line_items": true,
+        "subtotal": true,
+        "tax": true,
+        "total": true
+      },
+      "correct_fields": 7,
+      "total_fields": 7,
+      "expected_valid": false,
+      "actual_valid": false,
+      "validation_matched": true,
+      "confidence_score": 0.92,
+      "warnings": [
+        "Total mismatch: subtotal (500.00) + tax (45.00) = 545.00, which does not match stated total (595.00); difference = -50.00. Flagged for human review."
+      ]
+    },
+    {
+      "sample_id": "sample_10",
+      "filename": "sample_10_bad_date_neg.pdf",
+      "category": "Invalid Date & Negative Qty",
+      "field_matches": {
+        "vendor_name": true,
+        "invoice_number": true,
+        "invoice_date": true,
+        "line_items": true,
+        "subtotal": true,
+        "tax": true,
+        "total": true
+      },
+      "correct_fields": 7,
+      "total_fields": 7,
+      "expected_valid": false,
+      "actual_valid": false,
+      "validation_matched": true,
+      "confidence_score": 0.84,
+      "warnings": [
+        "Invalid invoice_date format '2026-13-45'. Expected YYYY-MM-DD.",
+        "Line item #1 ('Returned Sensor Module') has non-positive quantity (-2.0).",
+        "Line item #1 ('Returned Sensor Module') has negative amount (-80.0)."
+      ]
+    },
+    {
+      "sample_id": "sample_11",
+      "filename": "sample_11_maple_robotics.pdf",
+      "category": "Varied Layout (Inline Qty x @)",
+      "field_matches": {
+        "vendor_name": true,
+        "invoice_number": true,
+        "invoice_date": true,
+        "line_items": true,
+        "subtotal": true,
+        "tax": true,
+        "total": true
+      },
+      "correct_fields": 7,
+      "total_fields": 7,
+      "expected_valid": true,
+      "actual_valid": true,
+      "validation_matched": true,
+      "confidence_score": 0.92,
+      "warnings": []
+    },
+    {
+      "sample_id": "sample_12",
+      "filename": "sample_12_harbour_receipt.pdf",
+      "category": "Varied Layout (Receipt)",
+      "field_matches": {
+        "vendor_name": true,
+        "invoice_number": true,
+        "invoice_date": true,
+        "line_items": true,
+        "subtotal": true,
+        "tax": true,
+        "total": true
+      },
+      "correct_fields": 7,
+      "total_fields": 7,
+      "expected_valid": true,
+      "actual_valid": true,
+      "validation_matched": true,
+      "confidence_score": 0.9,
+      "warnings": []
+    },
+    {
+      "sample_id": "sample_13",
+      "filename": "sample_13_pacific_labs.pdf",
+      "category": "Normal (6 Items + Fractional Qty)",
+      "field_matches": {
+        "vendor_name": true,
+        "invoice_number": true,
+        "invoice_date": true,
+        "line_items": true,
+        "subtotal": true,
+        "tax": true,
+        "total": true
+      },
+      "correct_fields": 7,
+      "total_fields": 7,
+      "expected_valid": true,
+      "actual_valid": true,
+      "validation_matched": true,
+      "confidence_score": 0.92,
+      "warnings": []
+    },
+    {
+      "sample_id": "sample_14",
+      "filename": "sample_14_line_math_error.pdf",
+      "category": "Incorrect Totals",
+      "field_matches": {
+        "vendor_name": true,
+        "invoice_number": true,
+        "invoice_date": true,
+        "line_items": true,
+        "subtotal": true,
+        "tax": true,
+        "total": true
+      },
+      "correct_fields": 7,
+      "total_fields": 7,
+      "expected_valid": false,
+      "actual_valid": false,
+      "validation_matched": true,
+      "confidence_score": 0.92,
+      "warnings": [
+        "Line item #1 ('Wireless Lapel Mic Kit') quantity * unit_price (2.0 * 75.00 = 150.00) does not match line amount (180.00).",
+        "Subtotal mismatch: sum of line items (400.00) does not match stated subtotal (370.00); difference = +30.00. Flagged for human review.",
+        "Total mismatch: subtotal (370.00) + tax (37.00) = 407.00, which does not match stated total (410.00); difference = -3.00. Flagged for human review."
+      ]
+    },
+    {
+      "sample_id": "sample_15",
+      "filename": "sample_15_vectorsync_saas.pdf",
+      "category": "No Tax (Minimal SaaS)",
+      "field_matches": {
+        "vendor_name": true,
+        "invoice_number": true,
+        "invoice_date": true,
+        "line_items": true,
+        "subtotal": true,
+        "tax": true,
+        "total": true
+      },
+      "correct_fields": 7,
+      "total_fields": 7,
+      "expected_valid": true,
+      "actual_valid": true,
+      "validation_matched": true,
+      "confidence_score": 0.87,
+      "warnings": []
+    }
+  ]
+}
